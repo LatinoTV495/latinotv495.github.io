@@ -1,7 +1,7 @@
 # mahvareh-online.github.io
 
 The GitHub Pages site for **Watch Satellite TV** (شبکه‌های ماهواره) — the
-landing page (EN + FA) and the static Mini App.
+landing page (Persian by default, English at `/en/`) and the static app.
 
 - Live site: https://mahvareh-online.github.io/
 - App: https://mahvareh-online.github.io/app/
