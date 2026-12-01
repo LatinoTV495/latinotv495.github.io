@@ -151,8 +151,10 @@ scene.add(glow);
 
 // Orbit: a tilted group holding the ring + the satellite.
 // tilt (fixed) -> spin (rotates around the orbit) -> ring + satellite.
+// The tilt is kept shallow so the satellite stays clear of the Earth
+// and the glow at the top of its orbit instead of dipping behind them.
 const tilt = new THREE.Group();
-tilt.rotation.set(0.5, 0.2, 0);
+tilt.rotation.set(0.28, 0.12, 0);
 scene.add(tilt);
 spin = new THREE.Group();
 tilt.add(spin);
