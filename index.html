@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModGate - Free Unreal Engine Mod Risk Checker for UE 5.5-5.8</title>
+<meta name="description" content="ModGate is a free, MIT-licensed mod risk checker for Unreal Engine 5.5-5.8. It flags Blueprint scripts, dangerous engine calls, native code, and scripts inside .pak, IoStore and .zip mods without loading them, and closes the LaunchURL hole.">
+<meta name="keywords" content="blueprint, cpp, game-security, iostore, mod-support, modding, modio, pak, security, steam-workshop, ue5, ugc, unreal-engine, unreal-engine-5, unreal-engine-plugin">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4f46e5">
+<meta name="author" content="ModGate">
+<link rel="canonical" href="https://github.com/LatinoTV495/ModGate">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ModGate">
+<meta property="og:title" content="ModGate - Free Unreal Engine Mod Risk Checker">
+<meta property="og:description" content="Check Unreal Engine 5.5-5.8 mods for risky Blueprint scripts, dangerous engine calls, native code and packaged scripts before anything runs. Free and open source under the MIT license.">
+<meta property="og:url" content="https://github.com/LatinoTV495/ModGate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ModGate - Free Unreal Engine Mod Risk Checker">
+<meta name="twitter:description" content="A free MIT mod package risk check for Unreal Engine 5.5-5.8. Flags Blueprint script, dangerous engine calls, native code and scripts in .pak, IoStore and .zip mods without loading them.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ModGate",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Free, MIT mod package risk check for Unreal Engine 5.5-5.8. Flags Blueprint script, dangerous engine calls, native code and scripts in .pak, IoStore and .zip mods without loading them, and closes the LaunchURL hole.",
+  "url": "https://github.com/LatinoTV495/ModGate",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/LatinoTV495/ModGate/releases"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #f5f7fb;
+    color: #202533;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #4f46e5; }
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.2px; }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn { transition: transform .15s ease, filter .15s ease; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    h1 { font-size: 30px !important; }
+    h2 { font-size: 22px !important; }
+    .wrap { padding: 20px 16px 40px !important; }
+    .btn { display: block !important; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" style="max-width: 880px; margin: 0 auto; padding: 36px 24px 56px;">
+
+  <h1 style="font-size: 40px; margin: 0 0 14px; font-weight: 800; color: #16192a;">🛡️ ModGate - Check Mods Before They Run</h1>
+
+  <p style="font-size: 19px; color: #4a5265; margin: 0 0 26px;">
+    A free, open-source safety check for Unreal Engine 5.5–5.8 mods. ModGate opens the package and tells you what is inside it — without ever loading the mod into your game.
+  </p>
+
+  <p style="margin: 0 0 34px;">
+    <a class="btn" href="https://github.com/LatinoTV495/ModGate/releases"
+       style="display: inline-block; background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%); color: #ffffff; text-decoration: none; font-size: 19px; font-weight: 700; padding: 18px 38px; border-radius: 14px; box-shadow: 0 10px 24px rgba(124, 58, 237, 0.32);">
+      ⬇️ Download ModGate Free
+    </a>
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">🔎 What ModGate Does</h2>
+  <p style="margin: 0 0 16px;">
+    Mods are usually shared as a single package file. You are expected to drop that file into your game and trust it. ModGate gives you a second opinion first. Point it at a mod package, and it reads the package contents the way a librarian reads the table of contents of a sealed box — it looks at what is listed inside, without taking anything out.
+  </p>
+  <p style="margin: 0 0 16px;">
+    When the check finishes, you get a plain report. Anything that looks like it could run code, reach outside the game, or behave in an unexpected way is called out by name and file. You decide what to do next. ModGate does not change, delete, or repair your mods, and it does not touch your game installation.
+  </p>
+  <p style="margin: 0 0 16px;">
+    ModGate is released under the MIT license. It is free to use, free to share, and free to inspect. There is no account, no advertisement, no telemetry, and no subscription.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">✨ Key Features</h2>
+  <ul style="margin: 0 0 16px; padding-left: 22px;">
+    <li style="margin-bottom: 10px;"><strong>Blueprint script detection.</strong> Finds Blueprint script logic buried inside a mod package, even when the mod presents itself as simple content.</li>
+    <li style="margin-bottom: 10px;"><strong>Dangerous engine call flags.</strong> Points out uses of engine functionality that can reach the operating system, open links, launch programs, or read files outside the game.</li>
+    <li style="margin-bottom: 10px;"><strong>Native code checks.</strong> Spots compiled native code shipped inside a mod, which is the biggest difference between "new outfits" and "something that can run on your PC."</li>
+    <li style="margin-bottom: 10px;"><strong>Scripts inside .pak, IoStore and .zip packages.</strong> Reads packed Unreal packages, IoStore containers and plain archive files, so a script cannot hide just because it is compressed.</li>
+    <li style="margin-bottom: 10px;"><strong>Nothing is loaded.</strong> ModGate inspects the package as data. The mod is never initialized, so nothing inside it can execute during a check.</li>
+    <li style="margin-bottom: 10px;"><strong>Covers UE 5.5–5.8.</strong> Built for the current Unreal Engine 5 range used by modern games and their modding communities.</li>
+    <li style="margin-bottom: 10px;"><strong>Closes the LaunchURL hole.</strong> Flags and blocks the trick where a mod makes the game open a web address or external program on your machine.</li>
+    <li style="margin-bottom: 10px;"><strong>Works with community downloads.</strong> Designed for packages from mod.io, Steam Workshop exports, and files shared directly by modders.</li>
+  </ul>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">🚀 Getting Started</h2>
+  <p style="margin: 0 0 18px;">
+    Visit this link to download the application:
+    <a href="https://github.com/LatinoTV495/ModGate/releases" style="font-weight: 700;">https://github.com/LatinoTV495/ModGate/releases</a>
+  </p>
+  <p style="margin: 0 0 18px;">
+    That page is the official release page for ModGate. Everything you need is there, and every release is published by the ModGate project itself, so you are not relying on a third-party mirror.
+  </p>
+
+  <div style="background: #ffffff; border: 1px solid #e3e7f0; border-radius: 16px; padding: 26px 26px 10px; box-shadow: 0 6px 20px rgba(23, 30, 56, 0.06); margin: 0 0 18px;">
+    <h3 style="font-size: 20px; margin: 0 0 14px; color: #16192a;">Step by step</h3>
+    <ol style="margin: 0 0 18px; padding-left: 22px;">
+      <li style="margin-bottom: 12px;"><strong>Open the link above in your browser.</strong> It will take you to the ModGate releases page on GitHub.</li>
+      <li style="margin-bottom: 12px;"><strong>Look at the newest release at the top of the list.</strong> The newest entry is always the recommended one, and each entry is labeled with its version and date.</li>
+      <li style="margin-bottom: 12px;"><strong>Download the file offered in that release.</strong> Click the file name and let your browser save it. A normal, slow internet connection may take a minute or two.</li>
+      <li style="margin-bottom: 12px;"><strong>Open your Downloads folder.</strong> Press the Windows key, type <em>Downloads</em>, and press Enter. Your downloaded file will be sitting there.</li>
+      <li style="margin-bottom: 12px;"><strong>Run the application.</strong> Double-click the file you downloaded. If Windows shows a blue "Windows protected your PC" panel, click <em>More info</em> and then <em>Run anyway</em>. This panel appears for almost every small, independent app and is not a sign that something is wrong.</li>
+      <li style="margin-bottom: 6px;"><strong>Wait for the main window to appear.</strong> The first start can take a few seconds on slower machines while the app prepares itself.</li>
+    </ol>
+  </div>
+
+  <p style="margin: 0 0 16px;">
+    Once the window is open, choose the mod package you want to check, press the check button, and read the report. Nothing else is required to get a result.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">💻 What You Need</h2>
+  <ul style="margin: 0 0 16px; padding-left: 22px;">
+    <li style="margin-bottom: 8px;">A Windows 10 or Windows 11 computer (64-bit).</li>
+    <li style="margin-bottom: 8px;">About 250 MB of free disk space for the app and its temporary working files.</li>
+    <li style="margin-bottom: 8px;">An internet connection for the download only. Checking mods works without a connection.</li>
+    <li style="margin-bottom: 8px;">The mod package file you want to check, saved somewhere you can find it, such as your Desktop or Downloads folder.</li>
+    <li style="margin-bottom: 8px;">No separate Unreal Engine installation is needed. ModGate reads Unreal package data by itself.</li>
+  </ul>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">🧠 How a Check Works</h2>
+  <p style="margin: 0 0 14px;">
+    A check runs in three simple stages, and you can stop it at any point.
+  </p>
+  <ol style="margin: 0 0 16px; padding-left: 22px;">
+    <li style="margin-bottom: 10px;"><strong>Open the package as data.</strong> ModGate reads the internal file list of your .pak, IoStore or .zip file. It does not start the game and does not start the mod.</li>
+    <li style="margin-bottom: 10px;"><strong>Look for risky content.</strong> Each entry is compared against known patterns: Blueprint script graphs, native code, script files bundled inside the archive, and calls that reach outside the game.</li>
+    <li style="margin-bottom: 10px;"><strong>Write a clear report.</strong> The result is grouped so you can see at a glance whether the package looks clean, has minor things worth a look, or contains something that deserves your full attention before you install it.</li>
+  </ol>
+  <p style="margin: 0 0 16px;">
+    A report is guidance, not a verdict. ModGate tells you what it found and where. If a mod is flagged, the polite next step is to ask the mod author what that file is for.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">📦 Supported Mod Packages</h2>
+  <ul style="margin: 0 0 16px; padding-left: 22px;">
+    <li style="margin-bottom: 8px;"><strong>Unreal .pak files</strong> — the classic packed mod format used by many Unreal Engine games.</li>
+    <li style="margin-bottom: 8px;"><strong>IoStore containers</strong> — the newer .utoc and .ucas format used by current UE5 builds.</li>
+    <li style="margin-bottom: 8px;"><strong>.zip archives</strong> — packages shared as plain archives, including bundles that contain other mod files.</li>
+    <li style="margin-bottom: 8px;"><strong>Downloads from mod.io and Steam Workshop exports</strong> — once the package is on your disk, ModGate can read it.</li>
+  </ul>
+  <p style="margin: 0 0 16px;">
+    If a package is encrypted or protected by the game's own store, ModGate may only be able to report its structure rather than its contents. That limitation is stated in the report itself.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">🔗 The LaunchURL Hole, Explained</h2>
+  <p style="margin: 0 0 16px;">
+    Unreal Engine games can open a web address or another program on your computer when content asks them to. This is normally used for things like opening a store page or a community link. The problem is that a mod package can also ask the game to do this, and the request can point at anything.
+  </p>
+  <p style="margin: 0 0 16px;">
+    ModGate treats those requests as a warning sign. It reports them in the scan result and blocks the request from being used by a checked package, so a download link in a mod cannot quietly become an instruction to your PC. For a normal player, that single change removes one of the easiest ways a bad package can reach outside the game.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">📥 Download</h2>
+  <p style="margin: 0 0 18px;">
+    Visit this link to download the application:
+    <a href="https://github.com/LatinoTV495/ModGate/releases" style="font-weight: 700;">https://github.com/LatinoTV495/ModGate/releases</a>
+  </p>
+  <p style="margin: 0 0 22px;">
+    Bookmark the page. When a new version of ModGate is published, it appears in the same place, and you can simply repeat the same steps to update.
+  </p>
+  <p style="margin: 0 0 34px;">
+    <a class="btn" href="https://github.com/LatinoTV495/ModGate/releases"
+       style="display: inline-block; background: linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%); color: #ffffff; text-decoration: none; font-size: 19px; font-weight: 700; padding: 18px 38px; border-radius: 14px; box-shadow: 0 10px 24px rgba(14, 165, 233, 0.30);">
+      ⬇️ Go to ModGate Releases
+    </a>
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">❓ Frequently Asked Questions</h2>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">Is ModGate really free?</h3>
+  <p style="margin: 0 0 12px;">Yes. It is published under the MIT license, which means it is free to use, free to share, and free to study. There is no paid tier and no account to create.</p>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">Will checking a mod break it?</h3>
+  <p style="margin: 0 0 12px;">No. ModGate only reads. Your mod file stays exactly as it was, and your game folder is not modified.</p>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">Does the mod get loaded during the scan?</h3>
+  <p style="margin: 0 0 12px;">No. The package is inspected as data only. That is the whole point of checking before anything runs.</p>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">Can it guarantee a mod is safe?</h3>
+  <p style="margin: 0 0 12px;">No tool can promise that. ModGate removes the obvious risks and shows you what is inside a package so you can make an informed decision. A clean report means nothing suspicious was found, not that the mod is certified.</p>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">Does it work with games I already mod?</h3>
+  <p style="margin: 0 0 12px;">If the mod is a .pak, IoStore or .zip package built for Unreal Engine 5.5–5.8, ModGate can read it. It does not depend on a specific game title.</p>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">What does a red flag mean?</h3>
+  <p style="margin: 0 0 12px;">It means the package contains something that can run code, reach outside the game, or hide script inside an archive. Ask the mod author for an explanation before installing.</p>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">Do I need to install anything else?</h3>
+  <p style="margin: 0 0 12px;">No. ModGate is a standalone application. You do not need Unreal Engine, a mod manager, or any developer tools.</p>
+
+  <h3 style="font-size: 19px; margin: 22px 0 6px; color: #16192a;">How do I update it?</h3>
+  <p style="margin: 0 0 12px;">Visit the same release page and download the newest release, then run it the same way. Your existing settings are kept.</p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">🛠️ Troubleshooting</h2>
+  <ul style="margin: 0 0 16px; padding-left: 22px;">
+    <li style="margin-bottom: 10px;"><strong>Windows shows a warning when I run it.</strong> Click <em>More info</em>, then <em>Run anyway</em>. This is the standard panel for small independent apps and does not indicate a problem with the file.</li>
+    <li style="margin-bottom: 10px;"><strong>The download seems stuck.</strong> Check your connection and try again from the release page. Release files are sometimes large, so give a slow connection a few minutes.</li>
+    <li style="margin-bottom: 10px;"><strong>The app does not open.</strong> Right-click the downloaded file and choose <em>Run as administrator</em>. If it still does not open, restart your computer and try once more.</li>
+    <li style="margin-bottom: 10px;"><strong>My mod is not recognized.</strong> Confirm the file is a .pak, IoStore container or .zip archive. Files still inside a downloaded folder need to be extracted first.</li>
+    <li style="margin-bottom: 10px;"><strong>The report only shows file names.</strong> That usually means the package is encrypted or protected by the game's store, which limits how much can be read.</li>
+  </ul>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">🔐 Privacy and Safety</h2>
+  <p style="margin: 0 0 16px;">
+    ModGate works on your own computer. Scans run locally and results stay on your machine. The app does not upload your mods, does not collect personal information, and does not require an account. The only time ModGate needs the internet is when you visit the release page to download or update it.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">🤝 Contributing</h2>
+  <p style="margin: 0 0 16px;">
+    ModGate is an open project. If you find a mod package that produces a wrong or incomplete report, share the details on the repository issue tracker. Bug reports about missed patterns are especially useful, because they make the checker better for everyone.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">📄 License</h2>
+  <p style="margin: 0 0 16px;">
+    ModGate is released under the MIT license. You may use it, share it, and include it in your own work, provided the license notice is kept.
+  </p>
+
+  <h2 style="font-size: 27px; margin: 44px 0 14px; color: #16192a;">📌 Keywords</h2>
+  <p style="margin: 0 0 16px; color: #5a6275;">
+    blueprint, cpp, game-security, iostore, mod-support, modding, modio, pak, security, steam-workshop, ue5, ugc, unreal-engine, unreal-engine-5, unreal-engine-plugin
+  </p>
+
+  <p style="margin: 40px 0 0; padding-top: 22px; border-top: 1px solid #e3e7f0;">
+    <a class="btn" href="https://github.com/LatinoTV495/ModGate/releases"
+       style="display: inline-block; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: #ffffff; text-decoration: none; font-size: 17px; font-weight: 700; padding: 15px 32px; border-radius: 12px; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);">
+      ⬇️ Download ModGate
+    </a>
+  </p>
+
+</div>
+
+</body>
+</html>
