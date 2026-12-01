@@ -110,7 +110,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
 scene = new THREE.Scene();
 camera = new THREE.PerspectiveCamera(42, 2, 0.1, 100);
-camera.position.set(0, 0.7, 4.6);
+camera.position.set(0, 0.7, 5.8); // far enough that the whole orbit fits vertically with margin
 camera.lookAt(0, 0, 0);
 
 // Lights: soft ambient + a sun from the upper right.
@@ -159,7 +159,7 @@ scene.add(tilt);
 spin = new THREE.Group();
 tilt.add(spin);
 
-const ORBIT_R = 1.85;
+const ORBIT_R = 1.7;
 {
   const pts = [];
   for (let i = 0; i <= 128; i++) {
