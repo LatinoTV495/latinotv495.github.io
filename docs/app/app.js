@@ -34,9 +34,11 @@ const PLATFORM = (tg && typeof tg.platform === 'string' && tg.platform)
   : (/android/i.test(navigator.userAgent || '') ? 'android' : '');
 
 // --- Anonymous usage analytics (Cloudflare only) ---
-// sendEvent(name, extra) reports one aggregate event to the
-// same-origin /event endpoint, where the Worker records it in
-// Analytics Engine. ANONYMOUS by design: no IP, no Telegram user
+// sendEvent(name, extra) reports one aggregate event to the Worker
+// /event endpoint (ABSOLUTE URL, not same-origin) so stats are
+// recorded no matter where the app is opened from — the Worker URL,
+// GitHub Pages, or a local file. The Worker allows cross-origin
+// posts to /event (CORS *). ANONYMOUS by design: no IP, no Telegram
 // id, no persistent user id, no search query text, no free text of
 // any kind. The only identity is a random per-tab session id
 // (regenerated every tab session, stored in sessionStorage).
@@ -67,7 +69,7 @@ function sendEvent(name, extra) {
       if (typeof extra.feed === 'string') body.feed = extra.feed.slice(0, 128);
       if (typeof extra.channel_id === 'string') body.channel_id = extra.channel_id.slice(0, 128);
     }
-    fetch('/event', {
+    fetch('https://shabakehaye.mahvareh.workers.dev/event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
