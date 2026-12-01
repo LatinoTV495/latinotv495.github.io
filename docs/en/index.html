@@ -68,8 +68,8 @@
   .orbit-wrap { display:none; margin:32px auto 0; max-width:720px; height:320px; background:transparent; border:none; }
   .orbit-wrap.on { display:block; }
   .orbit-wrap canvas { display:block; width:100%; height:100%; }
-  /* Body text is justified */
-  ol.points li p, ul.features li p, .faq p, ol.steps li, footer p { text-align:justify; text-justify:inter-word; }
+  /* Body text is justified (last line too, so both edges stay straight) */
+  ol.points li p, ul.features li p, .faq p, ol.steps li, footer p { text-align:justify; text-align-last:justify; text-justify:inter-word; }
   .btn { display:inline-block; padding:13px 26px; border-radius:999px; font-weight:700; font-size:16px; text-decoration:none; }
   .btn-primary { background:var(--accent); color:#fff; }
   .btn-primary:hover { background:var(--accent2); }
